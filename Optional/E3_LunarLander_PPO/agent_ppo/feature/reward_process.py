@@ -70,6 +70,16 @@ class RewardProcess:
         if components["terminal_reward"] != 0.0:
             total = components["terminal_reward"]
 
+        compliance_bonus = 0.0
+        if (
+            terminated
+            and env_reward >= Config.REWARD_LANDING
+            and self._is_compliant_landing(state)
+        ):
+            compliance_bonus = Config.REWARD_COMPLIANT_LANDING_BONUS
+
+        total += compliance_bonus
+        components["compliance_bonus"] = float(compliance_bonus)
         components["total"] = float(total)
         final_reward = Config.REWARD_SCALE * total + Config.REWARD_BIAS
         return float(final_reward), components
@@ -103,6 +113,13 @@ class RewardProcess:
         if env_reward <= Config.REWARD_CRASH:
             return float(Config.REWARD_CRASH)
         return 0.0
+
+    @staticmethod
+    def _is_compliant_landing(state):
+        both_legs = state[6] > 0.5 and state[7] > 0.5
+        centered = abs(float(state[0])) <= Config.REAL_COMPLETION_X_THRESHOLD
+        level = abs(float(state[4])) <= Config.REAL_COMPLETION_ANGLE_THRESHOLD
+        return bool(both_legs and centered and level)
 
     def _calculate_shaping(self, obs):
         state = np.asarray(obs, dtype=np.float32)

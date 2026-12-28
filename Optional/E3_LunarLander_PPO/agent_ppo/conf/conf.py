@@ -72,7 +72,8 @@ class Config:
     REWARD_LANDING = 100.0
     REWARD_SCALE = 1.0
     REWARD_BIAS = 0.0
-
+    # E3 experiment: extra bonus only for landings that meet real completion rules.
+    REWARD_COMPLIANT_LANDING_BONUS = 100.0
     # LunarLander observation/action layout.
     OBS_DIM = 8
     STATE_SHAPE = (OBS_DIM,)
