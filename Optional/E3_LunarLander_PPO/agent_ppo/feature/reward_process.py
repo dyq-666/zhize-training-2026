@@ -42,7 +42,7 @@ class RewardProcess:
         else:
             self.prev_shaping = None
 
-    def compute(self, obs, action, env_reward, terminated=False):
+    def compute(self, obs, action, env_reward, terminated=False, truncated=False):
         state = np.asarray(obs, dtype=np.float32)
         shaping = self._calculate_shaping(state)
         shaping_delta = 0.0 if self.prev_shaping is None else float(shaping - self.prev_shaping)
@@ -78,8 +78,13 @@ class RewardProcess:
         ):
             compliance_bonus = Config.REWARD_COMPLIANT_LANDING_BONUS
 
-        total += compliance_bonus
+        timeout_penalty = 0.0
+        if truncated and not terminated:
+            timeout_penalty = Config.REWARD_TIMEOUT_PENALTY
+
+        total += compliance_bonus + timeout_penalty
         components["compliance_bonus"] = float(compliance_bonus)
+        components["timeout_penalty"] = float(timeout_penalty)
         components["total"] = float(total)
         final_reward = Config.REWARD_SCALE * total + Config.REWARD_BIAS
         return float(final_reward), components
@@ -159,7 +164,9 @@ class LunarLanderRewardWrapper(gymnasium.Wrapper):
 
     def step(self, action):
         obs, env_reward, terminated, truncated, info = self.env.step(action)
-        reward, components = self.reward_process.compute(obs, action, env_reward, terminated)
+        reward, components = self.reward_process.compute(
+            obs, action, env_reward, terminated, truncated
+        )
         info = dict(info)
         info["reward_components"] = components
         return obs, reward, terminated, truncated, info
