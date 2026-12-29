@@ -72,8 +72,6 @@ class Config:
     REWARD_LANDING = 100.0
     REWARD_SCALE = 1.0
     REWARD_BIAS = 0.0
-    # Small per-step cost so that passive hovering is not free.
-    REWARD_STEP_PENALTY = -0.05
 
     # LunarLander observation/action layout.
     OBS_DIM = 8

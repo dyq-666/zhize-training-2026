@@ -70,8 +70,6 @@ class RewardProcess:
         if components["terminal_reward"] != 0.0:
             total = components["terminal_reward"]
 
-        total += Config.REWARD_STEP_PENALTY
-        components["step_penalty"] = float(Config.REWARD_STEP_PENALTY)
         components["total"] = float(total)
         final_reward = Config.REWARD_SCALE * total + Config.REWARD_BIAS
         return float(final_reward), components
