@@ -54,3 +54,9 @@ dashboard/frontend/dist/
 dashboard/frontend/tsconfig.tsbuildinfo
 dashboard-*-preview.png
 dashboard-preview.png
+
+# Selected E.3 deliverables (overrides earlier broad ignore patterns)
+!models/
+models/*
+!models/E3_real_best.zip
+!images/*.gif

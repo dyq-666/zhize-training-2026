@@ -1,3 +1,71 @@
+# E.3 二次开发实验：LunarLander PPO
+
+本目录是在上游模板 `nehzgnid/rl-LunarLander`（提交 `aaf787c`）基础上完成的
+选做题 E.3。下面先列出本次实验的复现方式，原始模板说明保留在后半部分。
+
+## 本次实验结果入口
+
+- 完整过程、五组 Real 实验对比与失败原因分析：[report.md](report.md)
+- 结构化实验数据：[results/experiment_summary.csv](results/experiment_summary.csv)
+- 失败类型统计：[results/failure_breakdown.csv](results/failure_breakdown.csv)
+- 原始验证曲线数据：[results/validation_curves.csv](results/validation_curves.csv)
+- 最终选用的模型：[models/E3_real_best.zip](models/E3_real_best.zip)
+- 图表目录：[images/](images/)
+
+最终选用 exp1：原始奖励、Real 环境训练 100 万步的 `best_model`。
+在固定的 100 回合 Real 评测中完成率为 **61.0%**、最终综合分为 **49.072**；
+扩展到 200 回合后完成率仍为 **61.0%**、最终分为 **49.070**。
+详细对比和负结果分析见报告。
+
+## 环境与复现命令
+
+实验环境为 WSL2 Ubuntu 22.04，使用 `uv` 管理独立 Python 3.11 环境：
+
+```bash
+cd ~/zhize-training-2026/Optional/E3_LunarLander_PPO
+uv venv --python 3.11 .venv
+source .venv/bin/activate
+uv pip install "torch==2.8.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+uv pip install -r requirements.txt
+```
+
+核心复现命令：
+
+```bash
+# Base 训练（100 万步）
+python train_base.py --device cpu
+python evaluate_base.py --exp-id 2 --episodes 100 --device cpu --best
+
+# Real 基线（exp1，原始奖励，100 万步）
+python train_real.py --device cpu
+python evaluate_real.py --exp-id 1 --episodes 100 --device cpu --best
+
+# 最终采用的模型（200 回合复核）
+python evaluate_real.py --exp-id 1 --episodes 200 --device cpu --best
+
+# 失败回合诊断（默认读取 real_1 的 best_model，可在脚本中修改 RUN_ID）
+python diagnose_real.py
+
+# 重新生成统计图 / 演示素材
+python scripts/plot_results.py
+python scripts/render_demo.py
+```
+
+说明：
+
+- `logs/`、`runs/` 和虚拟环境均通过 `.gitignore` 排除；仓库仅保留最终选用模型、
+  报告数据、图表和演示素材，便于直接查看与复现。
+- `scripts/plot_results.py` 读取 `results/*.csv` 生成统计图。
+- `scripts/render_demo.py` 使用 `models/E3_real_best.zip` 渲染一段 Real 环境回放；
+  为了让画面清晰，脚本在 100 个固定评测种子中选取最终分最高的回合（seed 15）做演示，
+  它不代表平均性能。
+
+> 报告由 AI 助手根据实际终端输出和日志整理，属于客观实验记录与调参分析。
+> 按实验室任务书要求，个人心得、个人理解性表述及后续方向意向须由本人独立撰写，
+> 报告末尾已预留相应栏目，未由 AI 代写。
+
+---
+
 # LunarLander PPO 基于强化学习控制的月球登陆器智能体
 
 本项目基于 Gymnasium `LunarLander-v3` 和 Stable-Baselines3 PPO，用于训练、评估和可视化登月舱控制智能体。

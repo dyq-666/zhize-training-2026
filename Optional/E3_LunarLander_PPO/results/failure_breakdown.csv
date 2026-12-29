@@ -1,0 +1,5 @@
+category,exp1_count,exp2_count,exp4_count,exp5_count
+Completed,61,42,56,52
+Timeout,9,35,36,36
+Landed but noncompliant,26,15,3,4
+Crash or out of view,4,8,5,8

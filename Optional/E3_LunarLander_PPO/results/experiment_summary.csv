@@ -1,0 +1,8 @@
+exp_id,kind,label,env_mode,reward_variant,train_timesteps,eval_episodes,mean_reward,std_reward,solved_rate,mean_length,mean_fuel_score,mean_precision_score,mean_stability_score,mean_completion_rate,mean_weighted_score,mean_final_score,notes
+2,base_trained,Base | 1M original,base,original,1015808,100,240.895,21.909,0.960,424.9,,,,,,,Best base model; validation peak 240.800 at 999680
+0,zero_shot,Base to Real | zero-shot,real,original,,100,36.390,130.816,0.060,433.1,52.258,85.117,68.989,0.210,72.094,15.050,Base best_model evaluated in Real without any real training
+1,real_trained,exp1 | 1M original,real,original,1015808,100,192.541,85.809,0.650,481.3,49.937,84.032,84.659,0.610,77.464,49.072,Selected baseline; validation peak 210.299 at 849728
+2,real_trained,exp2 | 1M bonus,real,compliance_bonus_100,1015808,100,202.645,124.294,0.460,623.1,61.757,86.283,84.695,0.420,80.743,34.907,Best validation mean 206.454 at 999680; reward scale changed
+3,real_trained,exp3 | 1M bonus+timeout,real,compliance_bonus_100_timeout_-100,1015808,100,182.200,157.760,0.480,496.1,54.379,80.131,82.068,0.480,75.755,38.952,Best validation mean 168.788 at 799744; reward scale changed
+4,real_trained,exp4 | 2M original,real,original,2015232,100,174.043,89.088,0.490,663.8,59.597,92.906,87.970,0.560,84.270,46.907,Best validation mean 227.420 at 1624480; 36 timeouts
+5,real_trained,exp5 | 1M time penalty,real,step_penalty_-0.05,1015808,100,128.640,94.226,0.320,659.3,64.783,88.963,86.987,0.520,83.337,44.065,Best validation mean 131.179 at 999680; reward scale changed; 36 timeouts

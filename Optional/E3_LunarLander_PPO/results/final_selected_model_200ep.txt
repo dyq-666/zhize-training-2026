@@ -1,0 +1,16 @@
+model: /home/dyq/zhize-training-2026/Optional/E3_LunarLander_PPO/logs/ppo/LunarLander-v3-real_1/best_model.zip
+env: LunarLander-v3
+env_mode: real
+exp_id: 1
+device: cpu
+episodes: 200
+mean_reward: 160.190 +/- 101.172
+solved_rate: 0.500
+solved_threshold_episode_return: 200.0
+mean_length: 447.1
+mean_fuel_score: 48.585
+mean_precision_score: 85.260
+mean_stability_score: 84.119
+mean_completion_rate: 0.610
+mean_weighted_score: 77.468
+mean_final_score: 49.070
