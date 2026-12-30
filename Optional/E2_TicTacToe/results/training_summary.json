@@ -1,0 +1,14 @@
+{
+  "episodes": 50000,
+  "states_in_q_table": 2394,
+  "last_window": {
+    "episode": 50000,
+    "win_rate": 0.98,
+    "draw_rate": 0.012,
+    "loss_rate": 0.008,
+    "epsilon": 0.05
+  },
+  "model_path": "/home/dyq/zhize-training-2026/Optional/E2_TicTacToe/models/q_table.json",
+  "metrics_path": "/home/dyq/zhize-training-2026/Optional/E2_TicTacToe/results/metrics.csv",
+  "curve_path": "/home/dyq/zhize-training-2026/Optional/E2_TicTacToe/results/train_curve.png"
+}

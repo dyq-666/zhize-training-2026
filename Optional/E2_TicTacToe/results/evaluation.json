@@ -1,0 +1,13 @@
+{
+  "games": 5000,
+  "seed": 12345,
+  "opponent": "random",
+  "agent_explore": false,
+  "wins": 4957,
+  "draws": 43,
+  "losses": 0,
+  "win_rate": 0.9914,
+  "draw_rate": 0.0086,
+  "loss_rate": 0.0,
+  "average_moves": 5.4036
+}

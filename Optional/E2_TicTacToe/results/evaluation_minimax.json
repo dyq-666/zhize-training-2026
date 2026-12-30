@@ -1,0 +1,14 @@
+{
+  "games": 1000,
+  "agent_seed": 54321,
+  "opponent_seed": 98765,
+  "opponent": "minimax_perfect",
+  "agent_explore": false,
+  "wins": 0,
+  "draws": 1000,
+  "losses": 0,
+  "win_rate": 0.0,
+  "draw_rate": 1.0,
+  "loss_rate": 0.0,
+  "average_moves": 9.0
+}
